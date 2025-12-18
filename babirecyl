@@ -1,0 +1,812 @@
+import React, { useState } from 'react';
+import { Home, Trash2, MapPin, Gift, User, Settings, BarChart3, History, Wallet, Award, Bell, HelpCircle, LogOut, Menu, X, TrendingUp, Calendar, Download, Share2, Eye, EyeOff, Edit, Camera, ChevronRight, Leaf, Target, Trophy, Users, Activity, Battery, Wifi, AlertTriangle, Zap } from 'lucide-react';
+
+const BabiRecyclPlatform = () => {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
+  const [notifications, setNotifications] = useState(5);
+  
+  // Données utilisateur
+  const [user, setUser] = useState({
+    name: 'Ange Ariel',
+    email: 'ange.ariel@gmail.com',
+    phone: '+225 07 12 34 56 78',
+    points: 2450,
+    balance: 12250,
+    level: 'Gold',
+    avatar: null,
+    address: 'Cocody, Abidjan',
+    joinDate: '18 Dec 2025',
+    referralCode: 'Ang2025',
+    notificationsEnabled: true,
+    emailNotif: true,
+    smsNotif: false
+  });
+
+  // Statistiques
+  const stats = {
+    totalDeposits: 47,
+    totalWeight: 125.5,
+    totalPoints: 4850,
+    co2Saved: 187,
+    treesEquivalent: 3.2,
+    waterSaved: 450,
+    rank: 145,
+    totalUsers: 12459
+  };
+
+  // Historique des dépôts
+  const deposits = [
+    { id: 1, date: '2025-12-15', type: 'Plastique', weight: 2.5, points: 250, location: 'Cocody Centre', status: 'verified' },
+    { id: 2, date: '2025-12-14', type: 'Papier', weight: 1.8, points: 180, location: 'Plateau Marché', status: 'verified' },
+    { id: 3, date: '2025-12-13', type: 'Métal', weight: 0.5, points: 100, location: 'Cocody Centre', status: 'verified' },
+    { id: 4, date: '2025-12-12', type: 'Verre', weight: 3.2, points: 256, location: 'Yopougon', status: 'verified' },
+    { id: 5, date: '2025-12-10', type: 'Plastique', weight: 1.2, points: 120, location: 'Cocody Centre', status: 'pending' },
+  ];
+
+  // Transactions
+  const transactions = [
+    { id: 1, date: '2025-12-10', type: 'conversion', amount: 5000, points: 1000, status: 'completed' },
+    { id: 2, date: '2025-12-08', type: 'withdrawal', amount: 10000, method: 'Orange Money', status: 'completed' },
+    { id: 3, date: '2025-12-05', type: 'conversion', amount: 2500, points: 500, status: 'completed' },
+    { id: 4, date: '2025-12-01', type: 'bonus', amount: 1000, description: 'Bonus parrainage', status: 'completed' },
+  ];
+
+  // Badges et achievements
+  const badges = [
+    { id: 1, name: 'Débutant', icon: '🌱', earned: true, desc: 'Premier dépôt' },
+    { id: 2, name: 'Régulier', icon: '🔥', earned: true, desc: '10 dépôts' },
+    { id: 3, name: 'Champion', icon: '🏆', earned: true, desc: '50 dépôts' },
+    { id: 4, name: 'Écolo', icon: '🌍', earned: true, desc: '100 kg recyclés' },
+    { id: 5, name: 'Influenceur', icon: '👥', earned: false, desc: '5 parrainages' },
+    { id: 6, name: 'Légende', icon: '⭐', earned: false, desc: '500 dépôts' },
+  ];
+
+  // Dashboard IoT - Poubelles
+  const bins = [
+    {
+      id: 1,
+      code: 'BIN-ABJ-001',
+      name: 'Cocody Centre',
+      address: 'Rue des Jardins',
+      currentWeight: 45.3,
+      capacity: 100,
+      batteryLevel: 87,
+      status: 'active',
+      online: true
+    },
+    {
+      id: 2,
+      code: 'BIN-ABJ-002',
+      name: 'Plateau Marché',
+      currentWeight: 92.1,
+      capacity: 100,
+      batteryLevel: 45,
+      status: 'full',
+      online: true
+    },
+    {
+      id: 3,
+      code: 'BIN-ABJ-003',
+      name: 'Yopougon Marché',
+      currentWeight: 23.7,
+      capacity: 100,
+      batteryLevel: 15,
+      status: 'low_battery',
+      online: true
+    }
+     {
+      id: 4,
+      code: 'BIN-ABJ-004',
+      name: 'Cocody Campus',
+      address: 'Rue des Jardins',
+      currentWeight: 60.3,
+      capacity: 100,
+      batteryLevel: 87,
+      status: 'active',
+      online: true
+    },
+  ];
+
+  const alerts = [
+    { id: 1, type: 'full', message: 'Poubelle Plateau pleine', priority: 'high' },
+    { id: 2, type: 'battery', message: 'Batterie faible - Yopougon', priority: 'medium' },
+  ];
+
+  // Navigation items
+  const navItems = [
+    { id: 'home', icon: Home, label: 'Accueil' },
+    { id: 'deposits', icon: Trash2, label: 'Mes Dépôts' },
+    { id: 'map', icon: MapPin, label: 'Poubelles' },
+    { id: 'rewards', icon: Gift, label: 'Récompenses' },
+    { id: 'transactions', icon: Wallet, label: 'Transactions' },
+    { id: 'statistics', icon: BarChart3, label: 'Statistiques' },
+    { id: 'dashboard', icon: Activity, label: 'Dashboard IoT', divider: true },
+    { id: 'profile', icon: User, label: 'Mon Profil' },
+    { id: 'settings', icon: Settings, label: 'Paramètres' },
+  ];
+
+  // Page d'accueil
+  const HomePage = () => (
+    <div className="space-y-6">
+      {/* Carte de bienvenue */}
+      <div className="bg-gradient-to-r from-green-600 to-green-500 rounded-2xl p-8 text-white">
+        <div className="flex justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold mb-2">Bonjour, {user.name.split(' ')[0]} ! 👋</h1>
+            <p className="text-green-100">Continuez votre impact positif sur l'environnement</p>
+          </div>
+          <div className="bg-white/20 backdrop-blur-md px-4 py-2 rounded-full">
+            <span className="font-bold">{user.level}</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm text-green-100">Points</span>
+              <Award className="w-5 h-5" />
+            </div>
+            <p className="text-3xl font-bold">{user.points.toLocaleString()}</p>
+          </div>
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm text-green-100">Solde</span>
+              <Wallet className="w-5 h-5" />
+            </div>
+            <p className="text-3xl font-bold">{user.balance.toLocaleString()} F</p>
+          </div>
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm text-green-100">Dépôts</span>
+              <Trash2 className="w-5 h-5" />
+            </div>
+            <p className="text-3xl font-bold">{stats.totalDeposits}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Actions rapides */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <button className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-all">
+          <Trash2 className="w-8 h-8 text-green-600 mb-3" />
+          <p className="font-semibold text-gray-800">Nouveau Dépôt</p>
+        </button>
+        <button className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-all">
+          <MapPin className="w-8 h-8 text-blue-600 mb-3" />
+          <p className="font-semibold text-gray-800">Trouver Poubelle</p>
+        </button>
+        <button className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-all">
+          <Gift className="w-8 h-8 text-purple-600 mb-3" />
+          <p className="font-semibold text-gray-800">Mes Récompenses</p>
+        </button>
+        <button className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-all">
+          <Share2 className="w-8 h-8 text-orange-600 mb-3" />
+          <p className="font-semibold text-gray-800">Parrainer</p>
+        </button>
+      </div>
+
+      {/* Impact environnemental */}
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl font-bold text-gray-800">Votre Impact 🌍</h2>
+          <Leaf className="w-6 h-6 text-green-600" />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-green-50 rounded-xl p-4">
+            <p className="text-sm text-gray-600 mb-1">CO₂ évité</p>
+            <p className="text-2xl font-bold text-green-700">{stats.co2Saved} kg</p>
+          </div>
+          <div className="bg-blue-50 rounded-xl p-4">
+            <p className="text-sm text-gray-600 mb-1">Arbres sauvés</p>
+            <p className="text-2xl font-bold text-blue-700">≈ {stats.treesEquivalent}</p>
+          </div>
+          <div className="bg-purple-50 rounded-xl p-4">
+            <p className="text-sm text-gray-600 mb-1">Eau économisée</p>
+            <p className="text-2xl font-bold text-purple-700">{stats.waterSaved} L</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Activité récente */}
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h2 className="text-xl font-bold text-gray-800 mb-4">Activité Récente</h2>
+        <div className="space-y-3">
+          {deposits.slice(0, 3).map(deposit => (
+            <div key={deposit.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div className="flex items-center space-x-3">
+                <div className="bg-green-100 p-3 rounded-full">
+                  <Trash2 className="w-5 h-5 text-green-600" />
+                </div>
+                <div>
+                  <p className="font-semibold text-gray-800">{deposit.type}</p>
+                  <p className="text-sm text-gray-500">{deposit.location} • {deposit.weight} kg</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <p className="font-bold text-green-600">+{deposit.points}</p>
+                <p className="text-xs text-gray-500">points</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  // Page Dépôts
+  const DepositsPage = () => (
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <h1 className="text-2xl font-bold text-gray-800">Historique des Dépôts</h1>
+        <button className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center">
+          <Download className="w-4 h-4 mr-2" />
+          Exporter
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="bg-white p-4 rounded-xl shadow-md">
+          <p className="text-sm text-gray-600 mb-1">Total Dépôts</p>
+          <p className="text-2xl font-bold text-gray-800">{stats.totalDeposits}</p>
+        </div>
+        <div className="bg-white p-4 rounded-xl shadow-md">
+          <p className="text-sm text-gray-600 mb-1">Poids Total</p>
+          <p className="text-2xl font-bold text-gray-800">{stats.totalWeight} kg</p>
+        </div>
+        <div className="bg-white p-4 rounded-xl shadow-md">
+          <p className="text-sm text-gray-600 mb-1">Points Gagnés</p>
+          <p className="text-2xl font-bold text-green-600">{stats.totalPoints}</p>
+        </div>
+        <div className="bg-white p-4 rounded-xl shadow-md">
+          <p className="text-sm text-gray-600 mb-1">Ce Mois</p>
+          <p className="text-2xl font-bold text-blue-600">12</p>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-md overflow-hidden">
+        <table className="w-full">
+          <thead className="bg-gray-50">
+            <tr>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Poids</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Lieu</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Points</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Statut</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-200">
+            {deposits.map(deposit => (
+              <tr key={deposit.id} className="hover:bg-gray-50">
+                <td className="px-6 py-4 text-sm text-gray-800">{deposit.date}</td>
+                <td className="px-6 py-4 text-sm font-medium text-gray-800">{deposit.type}</td>
+                <td className="px-6 py-4 text-sm text-gray-800">{deposit.weight} kg</td>
+                <td className="px-6 py-4 text-sm text-gray-600">{deposit.location}</td>
+                <td className="px-6 py-4 text-sm font-bold text-green-600">+{deposit.points}</td>
+                <td className="px-6 py-4">
+                  <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                    deposit.status === 'verified' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                  }`}>
+                    {deposit.status === 'verified' ? 'Vérifié' : 'En attente'}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+
+  // Page Transactions
+  const TransactionsPage = () => (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold text-gray-800">Transactions</h1>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-xl">
+          <p className="text-sm text-green-100 mb-2">Solde Total</p>
+          <p className="text-3xl font-bold">{user.balance.toLocaleString()} F</p>
+          <button className="mt-4 bg-white text-green-600 px-4 py-2 rounded-lg font-semibold hover:bg-green-50">
+            Retirer
+          </button>
+        </div>
+        <div className="bg-white p-6 rounded-xl shadow-md">
+          <p className="text-sm text-gray-600 mb-2">Points Disponibles</p>
+          <p className="text-3xl font-bold text-gray-800">{user.points.toLocaleString()}</p>
+          <button className="mt-4 bg-green-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-700">
+            Convertir
+          </button>
+        </div>
+        <div className="bg-white p-6 rounded-xl shadow-md">
+          <p className="text-sm text-gray-600 mb-2">Retraits Totaux</p>
+          <p className="text-3xl font-bold text-gray-800">45 000 F</p>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h2 className="text-lg font-bold text-gray-800 mb-4">Historique</h2>
+        <div className="space-y-3">
+          {transactions.map(trans => (
+            <div key={trans.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+              <div className="flex items-center space-x-3">
+                <div className={`p-3 rounded-full ${
+                  trans.type === 'withdrawal' ? 'bg-red-100' : 
+                  trans.type === 'conversion' ? 'bg-blue-100' : 'bg-green-100'
+                }`}>
+                  <Wallet className={`w-5 h-5 ${
+                    trans.type === 'withdrawal' ? 'text-red-600' : 
+                    trans.type === 'conversion' ? 'text-blue-600' : 'text-green-600'
+                  }`} />
+                </div>
+                <div>
+                  <p className="font-semibold text-gray-800">
+                    {trans.type === 'withdrawal' ? 'Retrait' : 
+                     trans.type === 'conversion' ? 'Conversion' : 'Bonus'}
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    {trans.date} {trans.method ? `• ${trans.method}` : ''}
+                  </p>
+                </div>
+              </div>
+              <div className="text-right">
+                <p className={`font-bold ${
+                  trans.type === 'withdrawal' ? 'text-red-600' : 'text-green-600'
+                }`}>
+                  {trans.type === 'withdrawal' ? '-' : '+'}{trans.amount.toLocaleString()} F
+                </p>
+                {trans.points && (
+                  <p className="text-xs text-gray-500">-{trans.points} points</p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  // Page Profil
+  const ProfilePage = () => (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold text-gray-800">Mon Profil</h1>
+
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <div className="flex items-start justify-between mb-6">
+          <div className="flex items-center space-x-4">
+            <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+              {user.name.split(' ').map(n => n[0]).join('')}
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-gray-800">{user.name}</h2>
+              <p className="text-gray-600">{user.email}</p>
+              <div className="flex items-center space-x-2 mt-2">
+                <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">
+                  {user.level}
+                </span>
+                <span className="text-sm text-gray-500">Membre depuis {user.joinDate}</span>
+              </div>
+            </div>
+          </div>
+          <button className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center">
+            <Edit className="w-4 h-4 mr-2" />
+            Modifier
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+            <input 
+              type="text" 
+              value={user.phone}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+              readOnly
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Adresse</label>
+            <input 
+              type="text" 
+              value={user.address}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Statistiques */}
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Statistiques</h3>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="text-center p-4 bg-gray-50 rounded-lg">
+            <p className="text-2xl font-bold text-green-600">{stats.totalDeposits}</p>
+            <p className="text-sm text-gray-600 mt-1">Dépôts</p>
+          </div>
+          <div className="text-center p-4 bg-gray-50 rounded-lg">
+            <p className="text-2xl font-bold text-blue-600">{stats.totalWeight} kg</p>
+            <p className="text-sm text-gray-600 mt-1">Recyclés</p>
+          </div>
+          <div className="text-center p-4 bg-gray-50 rounded-lg">
+            <p className="text-2xl font-bold text-purple-600">#{stats.rank}</p>
+            <p className="text-sm text-gray-600 mt-1">Classement</p>
+          </div>
+          <div className="text-center p-4 bg-gray-50 rounded-lg">
+            <p className="text-2xl font-bold text-orange-600">{badges.filter(b => b.earned).length}/{badges.length}</p>
+            <p className="text-sm text-gray-600 mt-1">Badges</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Badges */}
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Badges & Achievements</h3>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {badges.map(badge => (
+            <div 
+              key={badge.id}
+              className={`p-4 rounded-xl border-2 text-center ${
+                badge.earned 
+                  ? 'border-green-500 bg-green-50' 
+                  : 'border-gray-200 bg-gray-50 opacity-50'
+              }`}
+            >
+              <div className="text-4xl mb-2">{badge.icon}</div>
+              <p className="font-semibold text-gray-800">{badge.name}</p>
+              <p className="text-xs text-gray-600 mt-1">{badge.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Code de parrainage */}
+      <div className="bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl p-6 text-white">
+        <h3 className="text-lg font-bold mb-2">Code de Parrainage</h3>
+        <p className="text-purple-100 mb-4">Partagez votre code et gagnez 500 points par parrainage</p>
+        <div className="flex items-center space-x-3">
+          <div className="bg-white/20 backdrop-blur-md px-6 py-3 rounded-lg flex-1">
+            <p className="text-2xl font-bold tracking-wider">{user.referralCode}</p>
+          </div>
+          <button className="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-50">
+            <Share2 className="w-5 h-5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  // Page Paramètres
+  const SettingsPage = () => (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold text-gray-800">Paramètres</h1>
+
+      {/* Notifications */}
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Notifications</h3>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-gray-800">Notifications Push</p>
+              <p className="text-sm text-gray-500">Recevoir des notifications sur l'application</p>
+            </div>
+            <button 
+              onClick={() => setUser({...user, notificationsEnabled: !user.notificationsEnabled})}
+              className={`w-12 h-6 rounded-full transition-colors ${
+                user.notificationsEnabled ? 'bg-green-600' : 'bg-gray-300'
+              }`}
+            >
+              <div className={`w-5 h-5 bg-white rounded-full transition-transform ${
+                user.notificationsEnabled ? 'translate-x-6' : 'translate-x-1'
+              }`}></div>
+            </button>
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-gray-800">Notifications Email</p>
+              <p className="text-sm text-gray-500">Recevoir des emails</p>
+            </div>
+            <button 
+              onClick={() => setUser({...user, emailNotif: !user.emailNotif})}
+              className={`w-12 h-6 rounded-full transition-colors ${
+                user.emailNotif ? 'bg-green-600' : 'bg-gray-300'
+              }`}
+            >
+              <div className={`w-5 h-5 bg-white rounded-full transition-transform ${
+                user.emailNotif ? 'translate-x-6' : 'translate-x-1'
+              }`}></div>
+            </button>
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-gray-800">Notifications SMS</p>
+              <p className="text-sm text-gray-500">Recevoir des SMS</p>
+            </div>
+            <button 
+              onClick={() => setUser({...user, smsNotif: !user.smsNotif})}
+              className={`w-12 h-6 rounded-full transition-colors ${
+                user.smsNotif ? 'bg-green-600' : 'bg-gray-300'
+              }`}
+            >
+              <div className={`w-5 h-5 bg-white rounded-full transition-transform ${
+                user.smsNotif ? 'translate-x-6' : 'translate-x-1'
+              }`}></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Sécurité */}
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Sécurité</h3>
+        <div className="space-y-4">
+          <button className="w-full text-left p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+            <p className="font-medium text-gray-800">Changer le mot de passe</p>
+            <p className="text-sm text-gray-500 mt-1">Dernière modification il y a 3 mois</p>
+          </button>
+          <button className="w-full text-left p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+            <p className="font-medium text-gray-800">Authentification à deux facteurs</p>
+            <p className="text-sm text-gray-500 mt-1">Sécurisez davantage votre compte</p>
+          </button>
+        </div>
+      </div>
+
+      {/* Paiement */}
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Moyens de paiement</h3>
+        <div className="space-y-3">
+          <div className="p-4 border-2 border-green-500 bg-green-50 rounded-lg">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="font-semibold text-gray-800">Orange Money</p>
+                <p className="text-sm text-gray-600">+225 07 XX XX XX 78</p>
+              </div>
+              <span className="bg-green-600 text-white px-3 py-1 rounded-full text-xs">Principal</span>
+            </div>
+          </div>
+          <button className="w-full p-4 border-2 border-dashed border-gray-300 rounded-lg hover:border-green-500 hover:bg-green-50 transition-all">
+            <p className="text-green-600 font-semibold">+ Ajouter un moyen de paiement</p>
+          </button>
+        </div>
+      </div>
+
+      {/* Danger Zone */}
+      <div className="bg-white rounded-2xl shadow-md p-6 border-2 border-red-200">
+        <h3 className="text-lg font-bold text-red-600 mb-4">Zone dangereuse</h3>
+        <div className="space-y-3">
+          <button className="w-full text-left p-4 border border-red-200 rounded-lg hover:bg-red-50">
+            <p className="font-medium text-red-600">Désactiver le compte</p>
+            <p className="text-sm text-gray-500 mt-1">Votre compte sera temporairement désactivé</p>
+          </button>
+          <button className="w-full text-left p-4 border border-red-200 rounded-lg hover:bg-red-50">
+            <p className="font-medium text-red-600">Supprimer le compte</p>
+            <p className="text-sm text-gray-500 mt-1">Action irréversible</p>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  // Dashboard 
+  const DashboardPage = () => {
+    const getFillPercentage = (bin) => (bin.currentWeight / bin.capacity) * 100;
+    
+    return (
+      <div className="space-y-6">
+        <div className="flex justify-between items-center">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-800">Dashboard IoT</h1>
+            <p className="text-gray-600">Monitoring temps réel des poubelles intelligentes</p>
+          </div>
+          <div className="flex items-center space-x-2">
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <span className="text-sm text-gray-600">Temps réel</span>
+          </div>
+        </div>
+
+        {/* Stats globales */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="bg-white rounded-xl p-6 shadow-md">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-gray-600 text-sm">Poubelles actives</span>
+              <Activity className="w-5 h-5 text-green-600" />
+            </div>
+            <p className="text-3xl font-bold text-gray-800">{bins.filter(b => b.online).length}/{bins.length}</p>
+          </div>
+          <div className="bg-white rounded-xl p-6 shadow-md">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-gray-600 text-sm">Poids total</span>
+              <Trash2 className="w-5 h-5 text-blue-600" />
+            </div>
+            <p className="text-3xl font-bold text-gray-800">{bins.reduce((sum, b) => sum + b.currentWeight, 0).toFixed(1)} kg</p>
+          </div>
+          <div className="bg-white rounded-xl p-6 shadow-md">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-gray-600 text-sm">Alertes actives</span>
+              <AlertTriangle className="w-5 h-5 text-red-600" />
+            </div>
+            <p className="text-3xl font-bold text-gray-800">{alerts.length}</p>
+          </div>
+          <div className="bg-white rounded-xl p-6 shadow-md">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-gray-600 text-sm">Batterie moyenne</span>
+              <Battery className="w-5 h-5 text-purple-600" />
+            </div>
+            <p className="text-3xl font-bold text-gray-800">
+              {Math.round(bins.reduce((sum, b) => sum + b.batteryLevel, 0) / bins.length)}%
+            </p>
+          </div>
+        </div>
+
+        {/* Alertes */}
+        <div className="bg-white rounded-xl shadow-md p-6">
+          <h2 className="text-lg font-bold text-gray-800 mb-4">Alertes</h2>
+          <div className="space-y-3">
+            {alerts.map(alert => (
+              <div 
+                key={alert.id}
+                className={`border-l-4 p-4 rounded ${
+                  alert.priority === 'high' ? 'border-red-500 bg-red-50' : 'border-yellow-500 bg-yellow-50'
+                }`}
+              >
+                <p className={`font-semibold ${
+                  alert.priority === 'high' ? 'text-red-700' : 'text-yellow-700'
+                }`}>{alert.message}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Liste des poubelles */}
+        <div className="bg-white rounded-xl shadow-md p-6">
+          <h2 className="text-lg font-bold text-gray-800 mb-4">Poubelles Connectées</h2>
+          <div className="space-y-3">
+            {bins.map(bin => {
+              const fillPercentage = getFillPercentage(bin);
+              return (
+                <div key={bin.id} className="border border-gray-200 rounded-lg p-4">
+                  <div className="flex items-start justify-between mb-3">
+                    <div>
+                      <p className="font-semibold text-gray-800">{bin.name}</p>
+                      <p className="text-sm text-gray-500">{bin.code} • {bin.address}</p>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      {bin.online ? (
+                        <Wifi className="w-4 h-4 text-green-600" />
+                      ) : (
+                        <Activity className="w-4 h-4 text-red-600" />
+                      )}
+                      <Battery className={`w-5 h-5 ${
+                        bin.batteryLevel > 50 ? 'text-green-600' : 
+                        bin.batteryLevel > 20 ? 'text-yellow-600' : 'text-red-600'
+                      }`} />
+                      <span className="text-sm font-semibold">{bin.batteryLevel}%</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-xs text-gray-600 mb-1">
+                      <span>Remplissage</span>
+                      <span className="font-semibold">{fillPercentage.toFixed(1)}%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div 
+                        className={`h-2 rounded-full ${
+                          fillPercentage >= 90 ? 'bg-red-500' : 
+                          fillPercentage >= 70 ? 'bg-yellow-500' : 'bg-green-500'
+                        }`}
+                        style={{ width: `${fillPercentage}%` }}
+                      ></div>
+                    </div>
+                    <p className="text-xs text-gray-500 mt-1">{bin.currentWeight} kg / {bin.capacity} kg</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // Rendu conditionnel des pages
+  const renderPage = () => {
+    switch(currentPage) {
+      case 'home': return <HomePage />;
+      case 'deposits': return <DepositsPage />;
+      case 'transactions': return <TransactionsPage />;
+      case 'profile': return <ProfilePage />;
+      case 'settings': return <SettingsPage />;
+      case 'dashboard': return <DashboardPage />;
+      default: return <HomePage />;
+    }
+  };
+
+  return (
+    <div className="flex h-screen bg-gray-50">
+      {/* Sidebar */}
+      <div className={`${sidebarOpen ? 'w-64' : 'w-20'} bg-white border-r border-gray-200 transition-all duration-300 flex flex-col`}>
+        {/* Logo */}
+        <div className="p-6 border-b border-gray-200">
+          <div className="flex items-center justify-between">
+            {sidebarOpen && (
+              <div>
+                <h1 className="text-xl font-bold text-green-600">Babi-Recycle</h1>
+                <p className="text-xs text-gray-500">Gestion Déchets</p>
+              </div>
+            )}
+            <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 hover:bg-gray-100 rounded-lg">
+              {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <nav className="flex-1 p-4 overflow-y-auto">
+          <div className="space-y-2">
+            {navItems.map(item => (
+              <div key={item.id}>
+                {item.divider && sidebarOpen && (
+                  <div className="my-4 border-t border-gray-200"></div>
+                )}
+                <button
+                  onClick={() => setCurrentPage(item.id)}
+                  className={`w-full flex items-center ${sidebarOpen ? 'px-4' : 'justify-center px-2'} py-3 rounded-lg transition-colors ${
+                    currentPage === item.id
+                      ? 'bg-green-50 text-green-600'
+                      : 'text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  <item.icon className="w-5 h-5" />
+                  {sidebarOpen && <span className="ml-3 font-medium">{item.label}</span>}
+                </button>
+              </div>
+            ))}
+          </div>
+        </nav>
+
+        {/* User section */}
+        <div className="p-4 border-t border-gray-200">
+          <button className="w-full flex items-center px-4 py-3 rounded-lg hover:bg-red-50 text-red-600">
+            <LogOut className="w-5 h-5" />
+            {sidebarOpen && <span className="ml-3 font-medium">Déconnexion</span>}
+          </button>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Top bar */}
+        <div className="bg-white border-b border-gray-200 px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <h2 className="text-lg font-semibold text-gray-800">
+                {navItems.find(item => item.id === currentPage)?.label}
+              </h2>
+            </div>
+            <div className="flex items-center space-x-4">
+              <button className="relative p-2 hover:bg-gray-100 rounded-lg">
+                <Bell className="w-5 h-5 text-gray-600" />
+                {notifications > 0 && (
+                  <span className="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
+                    {notifications}
+                  </span>
+                )}
+              </button>
+              <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white font-bold">
+                {user.name.split(' ').map(n => n[0]).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Page Content */}
+        <div className="flex-1 overflow-y-auto p-6">
+          {renderPage()}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default BabiRecyclePlatform;
